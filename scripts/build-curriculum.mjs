@@ -15,7 +15,15 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const python = process.env.PYTHON ?? "python3";
+// Windows no trae `python3`: se prueban los nombres habituales antes de rendirse.
+const pythonCandidates = process.env.PYTHON
+  ? [process.env.PYTHON]
+  : ["python3", "python", "py"];
+const python =
+  pythonCandidates.find((bin) => {
+    const probe = spawnSync(bin, ["--version"], { stdio: "ignore" });
+    return !probe.error && probe.status === 0;
+  }) ?? null;
 const exporter = resolve(root, "scripts", "export_static_curriculum.py");
 const database = resolve(root, "data", "aprende.db");
 const outputs = [
@@ -29,6 +37,20 @@ if (!existsSync(database) && outputs.every(existsSync) && !check) {
     "curriculum: data/aprende.db indisponível neste ambiente; usando os JSON versionados."
   );
   process.exit(0);
+}
+
+if (!python) {
+  if (!check && outputs.every(existsSync)) {
+    console.log(
+      "curriculum: Python não executável neste ambiente; usando os JSON versionados."
+    );
+    process.exit(0);
+  }
+  console.error(
+    `curriculum: Python 3 não encontrado (${pythonCandidates.join(", ")}). ` +
+      "Instale python3, defina PYTHON, ou rode o build em um ambiente com o banco disponível."
+  );
+  process.exit(1);
 }
 
 const result = spawnSync(python, [exporter, ...(check ? ["--check"] : [])], {

@@ -43,3 +43,10 @@ desktop.ini
 # Logs e cache
 *.log
 .cache/
+.vercel
+.env*
+.next/
+out/
+target/
+*.class
+.claude/
