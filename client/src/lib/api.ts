@@ -23,6 +23,17 @@ export type {
 const API_BASE = import.meta.env.VITE_API_URL || "";
 
 const PER_PAGE = 20;
+
+/** Busca em português sem exigir acentos, ordem exata ou espaços únicos. */
+export function normalizeCatalogSearch(value: string): string {
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("pt-BR").trim();
+}
+
+export function matchesCatalogSearch(title: string, subtitle: string, query: string): boolean {
+  const terms = normalizeCatalogSearch(query).split(/\s+/).filter(Boolean);
+  const haystack = normalizeCatalogSearch(title + " " + subtitle);
+  return terms.every(term => haystack.includes(term));
+}
 const PROGRESS_KEY = "aprende-brasil:progress";
 const STEPS_KEY = "aprende-brasil:completed-steps";
 const FAVORITES_KEY = "aprende-brasil:favorites";
@@ -92,16 +103,17 @@ export const api = {
     search?: string;
     page?: number;
   }): Promise<ModulesResponse> => {
-    const { track, search, page = 1 } = params;
-    const term = search?.trim().toLowerCase();
+    const { track, search } = params;
+    const requestedPage = params.page ?? 1;
+    const page = Number.isSafeInteger(requestedPage) && requestedPage >= 1 ? requestedPage : 1;
+    const term = search ? normalizeCatalogSearch(search) : "";
     const filtered = MODULES.filter(m => {
       // Com termo de busca, procura em todas as trilhas: quem digita
       // "porcentagem" quer achar o módulo, não receber "nada encontrado"
       // só porque a trilha aberta é outra.
       if (track && !term && m.track_id !== track) return false;
       if (term) {
-        const haystack = `${m.title} ${m.subtitle ?? ""}`.toLowerCase();
-        if (!haystack.includes(term)) return false;
+        if (!matchesCatalogSearch(m.title, m.subtitle ?? "", term)) return false;
       }
       return true;
     });
