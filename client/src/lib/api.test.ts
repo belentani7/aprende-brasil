@@ -1,10 +1,22 @@
 import { describe, expect, it } from "vitest";
-import { api } from "./api";
+import { api, matchesCatalogSearch } from "./api";
 import { isoDate } from "./week";
 
 const todayKey = isoDate(new Date());
 
 describe("catálogo via API local", () => {
+  it("busca sem acentos e com palavras em qualquer ordem", () => {
+    expect(matchesCatalogSearch("Introdução à informática", "Computação básica", "informatica introducao")).toBe(true);
+    expect(matchesCatalogSearch("Ação e cidadania", "", "ACAO")).toBe(true);
+    expect(matchesCatalogSearch("Leitura", "", "matematica")).toBe(false);
+  });
+
+  it("normaliza páginas inválidas", async () => {
+    const first = await api.getModules({ page: 1 });
+    for (const page of [0, -1, 1.5, Number.NaN]) {
+      expect(await api.getModules({ page })).toEqual(first);
+    }
+  });
   it("pagina vinte módulos por vez dentro da trilha", async () => {
     const first = await api.getModules({ track: "alfabetizacao" });
     expect(first.total).toBe(93);
