@@ -1,7 +1,13 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-const source = readFileSync(new URL("../../public/terminal-loader.js", import.meta.url), "utf8");
+// Vite can rewrite new URL(..., import.meta.url) into a browser asset URL in jsdom.
+// Read the actual checked-in loader independently of that transform.
+const candidates = [resolve(process.cwd(), "client/public/terminal-loader.js"), resolve(process.cwd(), "public/terminal-loader.js")];
+const loaderPath = candidates.find(existsSync);
+if (!loaderPath) throw new Error("Missing terminal-loader.js fixture");
+const source = readFileSync(loaderPath, "utf8");
 
 function install() {
   const script = document.createElement("script");
