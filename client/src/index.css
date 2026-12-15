@@ -474,7 +474,7 @@ h1 {
   min-height: 250px;
   display: flex;
   border-radius: 18px;
-  background: #e8ded0;
+  background: #f7e4b7;
 }
 .hero-copy {
   position: relative;
@@ -499,14 +499,14 @@ h1 {
 }
 .hero-copy h2 {
   margin-top: 16px;
-  color: #36372e;
-  font-size: clamp(28px, 3.4vw, 43px);
+  color: #21382c;
+  font-size: clamp(32px, 4vw, 52px);
   line-height: 0.99;
 }
 .hero-copy p {
   max-width: 420px;
   margin-top: 14px;
-  color: #4f4a3f;
+  color: #344637;
   font-size: 12px;
   line-height: 1.55;
 }
@@ -634,6 +634,43 @@ h1 {
 }
 .hero-card-note--bottom span {
   color: var(--orange);
+}
+
+.first-reading {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  align-items: start;
+  gap: 1.25rem;
+  margin-block: 1rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: 18px;
+  background: #193b30;
+  color: #fff9e8;
+}
+.first-reading-label {
+  color: #ffe4a0;
+  font-weight: 700;
+}
+.first-reading h2 {
+  margin-block: 0.4rem;
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  line-height: 1.15;
+}
+.first-reading details {
+  padding: 1rem;
+  border: 1px solid #95b6a3;
+  border-radius: 12px;
+}
+.first-reading summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.first-reading summary:focus-visible {
+  outline: 2px solid #ffe4a0;
+  outline-offset: 4px;
+}
+.first-reading details p {
+  margin-top: 0.75rem;
 }
 
 .stat-grid {

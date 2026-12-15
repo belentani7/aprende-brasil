@@ -25,7 +25,8 @@
     "format:check": "prettier --check .",
     "audit": "node tools/aprende.mjs validate && node tools/aprende.mjs budget",
     "stats": "node tools/aprende.mjs stats",
-    "test:a11y": "vitest run src/test/a11y.test.tsx"
+    "test:a11y": "vitest run src/test/a11y.test.tsx",
+    "max:dev": "node -e \"console.log('Belentani MAX+: Tutor IA, Voz y Terminal Win activos.\")\""
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.0",
