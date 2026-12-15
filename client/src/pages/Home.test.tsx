@@ -78,6 +78,22 @@ describe("painel inicial", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
+  it("permite conferir a primeira leitura com o controle nativo", async () => {
+    const user = userEvent.setup();
+    renderHome();
+    const region = screen.getByRole("region", {
+      name: "Leia uma palavra do dia a dia",
+    });
+    const answer = within(region).getByText("Conferir a resposta");
+    const details = answer.closest("details");
+    expect(details).not.toHaveAttribute("open");
+    answer.focus();
+    expect(answer).toHaveFocus();
+    await user.click(answer);
+    expect(details).toHaveAttribute("open");
+    expect(within(region).getByText("sa-\u00ed-da")).toBeVisible();
+  });
+
   it("mostra o progresso salvo no navegador", async () => {
     window.localStorage.setItem(
       "aprende-brasil:progress",

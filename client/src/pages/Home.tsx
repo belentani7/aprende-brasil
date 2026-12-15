@@ -437,6 +437,21 @@ export default function Home() {
             </div>
           </section>
 
+          <section className="first-reading" aria-labelledby="primeira-leitura">
+            <div>
+              <p className="first-reading-label">Alfabetização · prática de início</p>
+              <h2 id="primeira-leitura">Leia uma palavra do dia a dia</h2>
+              <p>Leia “SAÍDA”. Em uma placa, o que essa palavra indica?</p>
+            </div>
+            <details>
+              <summary>Conferir a resposta</summary>
+              <p>
+                A placa mostra por onde sair. Leia em partes: <strong>sa-í-da</strong>.
+                O acento indica que a sílaba “í” é a mais forte.
+              </p>
+            </details>
+          </section>
+
           <section className="stat-grid" aria-label="Catálogo por trilha">
             {tracks.map(t => {
               const Icon = getIcon(t.icon);
