@@ -1,0 +1,16 @@
+{
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": ".",
+  "rewrites": [
+    {
+      "source": "/aprende-brasil",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/aprende-brasil/:path*",
+      "destination": "/:path*"
+    }
+  ]
+}
