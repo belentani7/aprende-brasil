@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "dev:api": "uvicorn api.main:app --reload --port 8000",
-    "build": "vite build && node scripts/postbuild.mjs",
+    "build": "vite build && node scripts/postbuild.mjs && node scripts/shield-audit.mjs --self-test dist/public",
     "preview": "vite preview --host 0.0.0.0 --port 4173",
     "start": "uvicorn api.main:app --host 0.0.0.0 --port 8000",
     "check": "tsc --noEmit",
@@ -26,7 +26,9 @@
     "audit": "node tools/aprende.mjs validate && node tools/aprende.mjs budget",
     "stats": "node tools/aprende.mjs stats",
     "test:a11y": "vitest run src/test/a11y.test.tsx",
-    "max:dev": "node -e \"console.log('Belentani MAX+: Tutor IA, Voz y Terminal Win activos.\")\""
+    "max:dev": "node -e \"console.log('Belentani MAX+: Tutor IA, Voz y Terminal Win activos.\")\"",
+    "shield:test": "node scripts/shield-audit.mjs --self-test",
+    "shield:audit": "node scripts/shield-audit.mjs dist/public"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.0",
