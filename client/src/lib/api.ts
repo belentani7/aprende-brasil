@@ -77,9 +77,14 @@ async function askRemoteTutor(
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ message, subject }),
+    signal: AbortSignal.timeout(22000),
   });
   if (!res.ok) throw new Error(`API error ${res.status}`);
-  return (await res.json()) as TutorReply;
+  const data = (await res.json()) as Partial<TutorReply>;
+  if (data.source !== "llm" || typeof data.answer !== "string" || !data.answer.trim()) {
+    throw new Error("Remote tutor unavailable; using curriculum tutor");
+  }
+  return { answer: data.answer.trim(), source: "llm" };
 }
 
 /**
