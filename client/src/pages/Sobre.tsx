@@ -97,6 +97,7 @@ export default function Sobre() {
               >
                 Como funciona
               </a>
+              <a href={`${import.meta.env.BASE_URL}ai-lab.html`} className="secondary-button secondary-button--outline">Laboratório de IA</a>
             </div>
           </div>
         </section>
