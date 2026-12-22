@@ -306,7 +306,14 @@ const commands = {
       const clean = url.replace(/^https?:\/\/[^/]+/, "").replace(/^\//, "");
       const marker = clean.indexOf("assets/");
       const relative = marker > 0 ? clean.slice(marker) : clean;
-      return join(DIST, relative);
+    const direct = join(DIST, relative);
+    if (existsSync(direct)) return direct;
+    // Vite prefixes URLs with the Pages base path but keeps public files at
+    // the artifact root. Resolve that prefix only when the direct path is
+    // absent, so local and Vercel builds keep their original layout.
+    const withoutBase = clean.replace(/^[^/]+\/?/, "");
+    const fallback = join(DIST, withoutBase);
+    return existsSync(fallback) ? fallback : direct;
     };
 
     const jsGzip = initialJs.reduce(
