@@ -97,7 +97,9 @@ export const api = {
     search?: string;
     page?: number;
   }): Promise<ModulesResponse> => {
-    const { track, search, page = 1 } = params;
+    const { track, search } = params;
+    const requestedPage = params.page ?? 1;
+    const page = Number.isSafeInteger(requestedPage) && requestedPage >= 1 ? requestedPage : 1;
     const term = search ? normalizeCatalogSearch(search) : "";
     const filtered = MODULES.filter(m => {
       // Com termo de busca, procura em todas as trilhas: quem digita
