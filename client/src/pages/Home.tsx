@@ -415,7 +415,8 @@ export default function Home() {
               >
                 Começar a aprender <ArrowRight size={16} />
               </button>
-              <div className="hero-meta">
+              <details style={{marginBlock:'1rem',maxWidth:'56ch',lineHeight:1.55}}><summary>Treino de leitura · Horários</summary><p>Leia o aviso “Atendimento das 9h às 12h”. Você chega às 13h. Ainda dá tempo?</p><details><summary>Conferir a resposta</summary><p>Não. O atendimento termina ao meio-dia. Para chegar uma hora antes do fim, escolha 11h. Repita a leitura com outro horário.</p></details><p><a href="https://www.belentani.es/aula/#catalogo" referrerPolicy="no-referrer">Aula em espanhol · Comunicação ↗</a></p></details>
+<div className="hero-meta">
                 <span>
                   <Clock3 size={14} /> 8-20 min por módulo
                 </span>
