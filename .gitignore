@@ -91,3 +91,7 @@ npm-debug.log*
 yarn-integrity
 *.tsbuildinfo
 .eslintcache
+
+# Personal development artifacts (not product files)
+/.cursor/
+/.cursorrules
